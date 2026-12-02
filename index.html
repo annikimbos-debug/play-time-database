@@ -113,6 +113,21 @@ footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:ce
 header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px 20px}
 header h1{justify-self:start}header nav{justify-content:center;justify-self:center}#aboutOpen{justify-self:end}
 @media(max-width:1100px){header{grid-template-columns:1fr auto}header nav{grid-column:1/-1;grid-row:2;justify-self:center}#aboutOpen{grid-column:2;grid-row:1}}
+
+#mobilePlay{display:none}
+@media(max-width:600px){
+html,body{height:auto;min-height:100%;overflow:visible;overflow-x:clip}body{display:block}header{padding:12px;gap:12px;grid-template-columns:1fr auto}header h1{font-size:22px}header h1 small{display:none}header nav{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px}header nav button,#aboutOpen{min-height:44px;font-size:16px;padding:8px;white-space:normal}#stage{display:none}#mobilePlay{display:block;padding:16px;overflow-wrap:anywhere}#mobilePlay h2{font-size:22px;margin:16px 0 8px}#mobilePlay p,#mobilePlay dd,#mobilePlay dt{font-size:16px;line-height:1.5}#mobilePlay p{margin:8px 0}#mobilePlay button{font:inherit;color:var(--ink);min-width:44px;min-height:44px;cursor:pointer} .mp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:12px 0}.mp-icon{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:8px;aspect-ratio:1;display:grid;place-items:center}.mp-icon svg{width:100%;height:44px;max-width:48px;display:block}.mp-icon:nth-child(3n+1) svg{transform:rotate(-9deg)}.mp-icon:nth-child(3n+2) svg{transform:rotate(8deg)}.mp-icon[aria-pressed=true]{border:2px solid var(--ink)}.mp-framework{padding:8px 0;text-align:center}.mp-framework svg{width:100%;height:auto;display:block}.mp-framework .mp-def{display:grid;gap:8px;text-align:left}.mp-def p{padding:10px;border-radius:14px;margin:0!important;color:var(--ink)}.mp-detail{border:2px solid var(--accent);border-radius:20px;padding:14px;margin:12px 0;background:var(--card)}.mp-detail h3{font-size:18px;margin:16px 0 4px}.mp-detail dt{font-weight:700}.mp-detail dd{margin:0 0 8px}.mp-detail button{border:1px solid var(--ink);border-radius:99px;background:var(--card);padding:8px 14px}.mp-detail .mp-selected svg{width:64px;height:64px}.mp-detail .mp-selected{display:flex;justify-content:center}.mp-group{margin:16px 0}.mp-dim{opacity:.4}footer{gap:8px;justify-content:flex-start;padding:12px}footer .chip{min-height:44px;font-size:16px;padding:8px 12px}#cnt{font-size:16px}nav button:hover,.chip:hover{transform:none}#aboutDialog[open]{position:relative;inset:auto;margin:0;width:100%;max-width:none;max-height:none;overflow:visible;border:0;border-radius:0;box-shadow:none;animation:none}body.mp-about header,body.mp-about #mobilePlay,body.mp-about footer{display:none}.aboutInner{padding:20px;overflow:visible}.aboutHero{grid-template-columns:1fr}.aboutHero h2{font-size:28px}.aboutArt{max-width:150px}.aboutProcess,.aboutFramework{grid-template-columns:1fr}.aboutStep:not(:last-child)::after{display:none}.aboutInner p,.aboutInner small,.aboutEyebrow{font-size:16px}.aboutInner h3{font-size:22px}#aboutClose,#aboutExplore{min-height:44px;min-width:44px;font-size:16px}.aboutArt span{animation:none}
+}
+
+@media(max-width:600px){
+header{padding:12px;gap:8px}header h1{font-size:20px}header nav button{font-size:14px}#mobilePlay{padding:12px 16px}#mobilePlay>p{text-align:center;color:var(--ink)}
+.mp-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;grid-auto-rows:78px;padding:8px 0;align-items:center;justify-items:center}
+#mobilePlay .mp-icon{width:58px;height:58px;min-width:44px;min-height:44px;aspect-ratio:auto;padding:4px;border:1px dashed var(--line);border-radius:50%;background:transparent;transform:none;box-shadow:none}
+#mobilePlay .mp-icon:nth-child(6n+1){justify-self:start}#mobilePlay .mp-icon:nth-child(6n+3){justify-self:end}#mobilePlay .mp-icon:nth-child(6n+4){justify-self:end}#mobilePlay .mp-icon:nth-child(6n+6){justify-self:start}
+#mobilePlay .mp-icon svg{width:48px;height:48px;max-width:100%;pointer-events:none}#mobilePlay .mp-icon[aria-pressed=true]{border:2px solid var(--ink)}
+.mp-framework{margin:12px 0}.mp-framework svg{overflow:visible}.mp-framework .mp-def{gap:8px}.mp-group{margin:8px 0}
+footer#key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;align-items:stretch}footer#key .chip{min-height:44px;min-width:44px;font-size:14px;line-height:1.2;padding:6px 8px;white-space:normal;text-align:left;justify-content:flex-start;transform:none}footer#key .chip i{flex:0 0 12px;width:12px;height:12px}#cnt{margin:0;align-self:center;text-align:center;font-size:14px;color:var(--ink)}
+}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="s0" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="var(--c)"/><circle cx="18" cy="18" r="4" fill="var(--d)" opacity=".4"/></symbol>
@@ -177,14 +192,28 @@ function blob(n,ax,ay,s){const r=rng(n*31+Math.round(ax+ay)),sx=1+r()*.3,sy=.85+
 const m=s*1.6;for(let it=0;it<40;it++)for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const dx=P[j].x-P[i].x,dy=P[j].y-P[i].y,dd=Math.hypot(dx,dy)||.01;if(dd<m){const f=(m-dd)/2/dd;P[i].x-=dx*f;P[i].y-=dy*f;P[j].x+=dx*f;P[j].y+=dy*f}}
 return P.map(p=>({x:ax+p.x,y:ay+p.y}))}
 function layout(){
+if(matchMedia("(max-width:600px)").matches)return;
 const W=st.clientWidth,H=st.clientHeight,sm=W<700,TOP=W>820?100:0;
 const sorting=mode==='pull'||mode==='group',wide=W>=860;let vw=Math.min(640,W*.92,(H-TOP)*.84*600/560);if(sorting)vw=wide?Math.min(vw,W-560):Math.min(W*.7,(H-TOP)*.386);
 const vh=vw*560/600,vl=(W-vw)/2,vt=TOP+(H-TOP-vh)/2;
 vn.style.width='';vn.style.cssText+=';width:'+vw+'px;left:'+vl+'px;top:'+vt+'px';cx=W/2;cy=vt+vh*300/560;
 labs.innerHTML='';const sc=sm?.85:1;
-if(mode==='scatter'){const r=rng(7),P=[];D.forEach((_,i)=>{let tries=0,x,y;do{x=34+r()*(W-68);y=TOP+14+r()*(H-TOP-60);tries++;
-const out=Math.pow((x-W/2)/(vw*.52),2)+Math.pow((y-(vt+vh/2))/(vh*.5),2)<1;
-if(tries<400&&out)continue;if(tries<300&&P.some(p=>Math.hypot(p.x-x,p.y-y)<(sm?42:52)))continue;break}while(tries<500);P.push({x,y,s:1})});T=P}
+if(mode==='scatter'){
+const r=rng(7),P=[], candidates=[];
+const left=34,right=W-34,top=TOP+14,bottom=H-46;
+for(let y=top;y<=bottom;y+=12)for(let x=left;x<=right;x+=12){
+ const px=x+(r()-.5)*10,py=y+(r()-.5)*10;
+ if(px<left||px>right||py<top||py>bottom)continue;
+ const inside=Math.pow((px-W/2)/(vw*.52+15),2)+Math.pow((py-(vt+vh/2))/(vh*.5+15),2)<1;
+ if(!inside)candidates.push({x:px,y:py});
+}
+if(!candidates.length)candidates.push({x:W/2,y:H/2});
+for(let i=0;i<D.length;i++){
+ let best=-1,idx=0;
+ candidates.forEach((p,j)=>{const distance=P.length?Math.min(...P.map(q=>Math.hypot(p.x-q.x,p.y-q.y))):Math.min(W,H);const score=distance*(.85+r()*.15);if(score>best){best=score;idx=j}});
+ const p=candidates[idx];P.push({...p,s:1});if(candidates.length>1)candidates.splice(idx,1);
+}
+T=P}
 else if(mode==='all'){T=spiral(D.length,cx,cy,sm?12:16).map(p=>({...p,s:.55}))}
 else{const cols=mode==='pull'?(wide?[['Can I?','Who else?','If not now, when?'],['What if?','Feels good','Something else']]:[['Can I?','What if?','Feels good'],['Who else?','If not now, when?','Something else']]):[['alone'],['together']];
 const names={alone:'Alone',together:'Together'};const key=d=>mode==='pull'?d.pull:d.grp;T=new Array(D.length);
@@ -224,4 +253,19 @@ aboutDialog.addEventListener('click',e=>{if(e.target===aboutDialog){const r=abou
 aboutDialog.addEventListener('close',()=>aboutOpen.focus());
 aboutDialog.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation()});
 [13,24,17,12].forEach(i=>{const el=document.createElement('span');el.style.setProperty('--c',EMO[D[i].emo][0]);el.style.setProperty('--d',EMO[D[i].emo][1]);el.innerHTML=CUSTOM_ICONS[i];document.querySelector('.aboutArt').appendChild(el)});
+
+const mqMobile=matchMedia('(max-width:600px)');
+const mp=document.createElement('section');mp.id='mobilePlay';st.after(mp);
+let mpSelected=null;
+function mpRender(){if(!mqMobile.matches)return;mp.innerHTML='';
+const intro=document.createElement('p');intro.textContent='Tap any object to explore why it counts as play.';mp.append(intro);
+function gallery(ids,title){const g=document.createElement('section');g.className='mp-group';if(title){const h=document.createElement('h2');h.textContent=title;g.append(h)}const grid=document.createElement('div');grid.className='mp-grid';ids.forEach(i=>{const d=D[i],b=document.createElement('button');b.className='mp-icon'+(hi&&hi!==d.emo?' mp-dim':'');b.style.setProperty('--c',EMO[d.emo][0]);b.style.setProperty('--d',EMO[d.emo][1]);b.setAttribute('aria-label',d.name+', '+EMO[d.emo][2]);b.setAttribute('aria-pressed',mpSelected===i);b.innerHTML=CUSTOM_ICONS[i];b.onclick=()=>{mpSelected=i;opened.add(i);count();mpRender();document.getElementById('mpDetail').scrollIntoView({block:'start'});document.getElementById('mpClose').focus({preventScroll:true})};grid.append(b)});g.append(grid);mp.append(g)}
+const ids=D.map((_,i)=>i);
+const fw=document.createElement('section');fw.className='mp-framework';fw.innerHTML=`<svg viewBox="0 0 320 230" role="img" aria-label="Play is the intersection of discovery, environment and experimentation"><circle cx="160" cy="76" r="74" fill="#F29DBB" fill-opacity=".45"/><circle cx="115" cy="151" r="74" fill="#A8D2A4" fill-opacity=".45"/><circle cx="205" cy="151" r="74" fill="#9CCBE8" fill-opacity=".45"/><g fill="currentColor" text-anchor="middle" font-size="16" font-weight="600"><text x="160" y="48">Discovery</text><text x="100" y="174">Environment</text><text x="225" y="174">Experimentation</text><text x="160" y="122" font-size="23">PLAY</text></g></svg><div class="mp-def"><p style="background:#F29DBB22"><b>Discovery</b> — learning, creating, unexpected outcomes</p><p style="background:#A8D2A422"><b>Environment</b> — surroundings, people, objects</p><p style="background:#9CCBE822"><b>Experimentation</b> — trying, changing, interacting, choosing</p></div>`;mp.append(fw);
+if(mpSelected!==null){const i=mpSelected,d=D[i],el=document.createElement('article');el.id='mpDetail';el.className='mp-detail';el.style.setProperty('--accent',EMO[d.emo][0]);el.style.setProperty('--c',EMO[d.emo][0]);el.style.setProperty('--d',EMO[d.emo][1]);const art=document.createElement('div');art.className='mp-selected';art.innerHTML=CUSTOM_ICONS[i];el.append(art);const h=document.createElement('h2');h.textContent=d.name;el.append(h);const close=document.createElement('button');close.id='mpClose';close.textContent='Close observation';close.onclick=()=>{mpSelected=null;mpRender();const b=[...mp.querySelectorAll('.mp-icon')].find(x=>x.getAttribute('aria-label')===d.name+', '+EMO[d.emo][2]);b?.focus()};el.append(close);const meta=document.createElement('p');meta.textContent=EMO[d.emo][2]+' · '+(PN[d.pull]||d.pull)+' · '+d.grp;el.append(meta);[['Discovery',d.a],['Environment',d.b],['Experimentation',d.c]].forEach(([k,v])=>{const h=document.createElement('h3');h.textContent=k;const p=document.createElement('p');p.textContent='“'+v+'”';el.append(h,p)});const dl=document.createElement('dl');[['What',d.desc],['Where',d.where],['When',d.when],['Who',d.who],['Involved',d.tool]].forEach(([k,v])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;dl.append(dt,dd)});el.append(dl);mp.append(el)}
+if(mode==='scatter')gallery(ids,'Explore moments of play');else if(mode==='all')gallery(ids,'It’s all play');else if(mode==='pull')Object.keys(PN).forEach(k=>gallery(ids.filter(i=>D[i].pull===k),PN[k]));else ['alone','together'].forEach(k=>gallery(ids.filter(i=>D[i].grp===k),k==='alone'?'Alone':'Together'));
+}
+// Keep desktop handlers intact; mobile uses its own in-flow layout.
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{if(mqMobile.matches){mpSelected=null;mpRender()}}));key.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',mpRender));
+const desktopAbout=aboutOpen.onclick;aboutOpen.onclick=()=>{if(!mqMobile.matches){desktopAbout();return}document.body.classList.add('mp-about');aboutDialog.show();window.scrollTo(0,0)};aboutDialog.addEventListener('close',()=>{document.body.classList.remove('mp-about')});mqMobile.addEventListener('change',()=>{if(aboutDialog.open)aboutDialog.close();mpRender();if(!mqMobile.matches)layout()});mpRender();
 </script></body></html>
